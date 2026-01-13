@@ -7,20 +7,17 @@ namespace SupermarketReceipt.XUnit.Test
     public class SupermarketXUnitTest
     {
         [Fact]
-        public void TenPercentDiscount()
+        public void ItemInCartShouldEqualTotalPrice()
         {
             // ARRANGE
             SupermarketCatalog catalog = new FakeCatalog();
-            var toothbrush = new Product("toothbrush", ProductUnit.Each);
-            catalog.AddProduct(toothbrush, 0.99);
             var apples = new Product("apples", ProductUnit.Kilo);
             catalog.AddProduct(apples, 1.99);
-
+            
             var cart = new ShoppingCart();
             cart.AddItemQuantity(apples, 2.5);
 
             var teller = new Teller(catalog);
-            teller.AddSpecialOffer(SpecialOfferType.TenPercentDiscount, toothbrush, 10.0);
 
             // ACT
             var receipt = teller.ChecksOutArticlesFrom(cart);
