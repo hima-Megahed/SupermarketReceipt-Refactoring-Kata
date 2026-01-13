@@ -57,5 +57,105 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Equal(toothbrush, receiptItem.Product);
             Assert.Equal(0.99, receiptItem.Price);
         }
+        
+        [Fact]
+        public void TenPercentDiscount()
+        {
+            // ARRANGE
+            SupermarketCatalog catalog = new FakeCatalog();
+            var rice = new Product("rice", ProductUnit.Each);
+            catalog.AddProduct(rice, 2.49);
+            
+            var cart = new ShoppingCart();
+            cart.AddItemQuantity(rice, 3);
+            
+            var teller = new Teller(catalog);
+            teller.AddSpecialOffer(SpecialOfferType.TenPercentDiscount, rice, 10.0);
+            
+            // ACT
+            var receipt = teller.ChecksOutArticlesFrom(cart);
+
+            // ASSERT
+            Assert.Equal(6.723, Math.Round(receipt.GetTotalPrice(), 3));
+            Assert.NotEmpty(receipt.GetDiscounts());
+            Assert.Single(receipt.GetItems());
+            var receiptItem = receipt.GetItems()[0];
+            Assert.Equal(rice, receiptItem.Product);
+        }
+
+        [Fact]
+        public void TwentyPercentDiscount()
+        {
+            // ARRANGE
+            SupermarketCatalog catalog = new FakeCatalog();
+            var apples = new Product("apples", ProductUnit.Kilo);
+            catalog.AddProduct(apples, 1.99);
+            
+            var cart = new ShoppingCart();
+            cart.AddItemQuantity(apples, 2.5);
+            
+            var teller = new Teller(catalog);
+            teller.AddSpecialOffer(SpecialOfferType.TenPercentDiscount, apples, 20.0);
+            
+            // ACT
+            var receipt = teller.ChecksOutArticlesFrom(cart);
+
+            // ASSERT
+            Assert.Equal(3.980, Math.Round(receipt.GetTotalPrice(), 3));
+            Assert.NotEmpty(receipt.GetDiscounts());
+            Assert.Single(receipt.GetItems());
+            var receiptItem = receipt.GetItems()[0];
+            Assert.Equal(apples, receiptItem.Product);
+        }
+        
+        [Fact]
+        public void FiveItemsOfferInCartShouldEqualtoAmount()
+        {
+            // ARRANGE
+            SupermarketCatalog catalog = new FakeCatalog();
+            var toothPaste = new Product("toothpaste", ProductUnit.Each);
+            catalog.AddProduct(toothPaste, 1.79);
+            
+            var cart = new ShoppingCart();
+            cart.AddItemQuantity(toothPaste, 11);
+            
+            var teller = new Teller(catalog);
+            teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
+            
+            // ACT
+            var receipt = teller.ChecksOutArticlesFrom(cart);
+
+            // ASSERT
+            Assert.Equal(16.770, Math.Round(receipt.GetTotalPrice(), 3));
+            Assert.NotEmpty(receipt.GetDiscounts());
+            Assert.Single(receipt.GetItems());
+            var receiptItem = receipt.GetItems()[0];
+            Assert.Equal(toothPaste, receiptItem.Product);
+        }
+        
+        [Fact]
+        public void TwoItemsOfferInCartShouldEqualtoAmount()
+        {
+            // ARRANGE
+            SupermarketCatalog catalog = new FakeCatalog();
+            var cherryTomato = new Product("cherryTomato", ProductUnit.Each);
+            catalog.AddProduct(cherryTomato, 0.69);
+            
+            var cart = new ShoppingCart();
+            cart.AddItemQuantity(cherryTomato, 5);
+            
+            var teller = new Teller(catalog);
+            teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
+            
+            // ACT
+            var receipt = teller.ChecksOutArticlesFrom(cart);
+
+            // ASSERT
+            Assert.Equal(2.670, Math.Round(receipt.GetTotalPrice(), 3));
+            Assert.NotEmpty(receipt.GetDiscounts());
+            Assert.Single(receipt.GetItems());
+            var receiptItem = receipt.GetItems()[0];
+            Assert.Equal(cherryTomato, receiptItem.Product);
+        }
     }
 }
