@@ -143,6 +143,7 @@ namespace SupermarketReceipt.XUnit.Test
             
             var cart = new ShoppingCart();
             cart.AddItemQuantity(cherryTomato, 5);
+            cart.AddItemQuantity(cherryTomato, 2);
             
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
@@ -151,9 +152,9 @@ namespace SupermarketReceipt.XUnit.Test
             var receipt = teller.ChecksOutArticlesFrom(cart);
 
             // ASSERT
-            Assert.Equal(2.670, Math.Round(receipt.GetTotalPrice(), 3));
+            Assert.Equal(3.660, Math.Round(receipt.GetTotalPrice(), 3));
             Assert.NotEmpty(receipt.GetDiscounts());
-            Assert.Single(receipt.GetItems());
+            Assert.True(receipt.GetItems().Count == 2);
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(cherryTomato, receiptItem.Product);
         }
