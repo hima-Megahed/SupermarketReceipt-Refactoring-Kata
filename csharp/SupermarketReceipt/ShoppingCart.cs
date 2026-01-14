@@ -7,7 +7,6 @@ public class ShoppingCart
 {
     private readonly List<ProductQuantity> _items = [];
     private readonly Dictionary<Product, double> _productQuantities = new();
-    private static readonly CultureInfo Culture = CultureInfo.CreateSpecificCulture("en-GB");
 
     public IReadOnlyList<ProductQuantity> GetItems() => _items.AsReadOnly();
 
@@ -69,6 +68,6 @@ public class ShoppingCart
         
     private string PrintPrice(double price)
     {
-        return price.ToString("N2", Culture);
+        return price.ToString("N2", CultureInfo.CreateSpecificCulture("en-GB"));
     }
 }
