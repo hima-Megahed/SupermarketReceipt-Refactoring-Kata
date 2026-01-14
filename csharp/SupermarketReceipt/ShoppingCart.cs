@@ -35,7 +35,7 @@ public class ShoppingCart
             var quantityAsInt = (int)shoppingCartItem.Quantity;
 
             var unitPrice = shoppingCartItem.CatalogItem.UnitPrice;
-            Discount discount = null;
+            ProductDiscount productDiscount = null;
             var numberOfItemsIncludedInOffer = shoppingCartItemEligibleOffer.OfferType switch
             {
                 SpecialOfferType.ThreeForTwo => 3,
@@ -51,7 +51,8 @@ public class ShoppingCart
                 {
                     var discountAmount = shoppingCartItem.Quantity * unitPrice -
                                          (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    discount = new Discount(-discountAmount, SpecialOfferType.ThreeForTwo,
+                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
+                    productDiscount = new ProductDiscount(-discountAmount, SpecialOfferType.ThreeForTwo,
                         shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
@@ -61,28 +62,33 @@ public class ShoppingCart
                         shoppingCartItemEligibleOffer.Argument * (quantityAsInt / numberOfItemsIncludedInOffer) +
                         quantityAsInt % 2 * unitPrice;
                     var discountN = unitPrice * shoppingCartItem.Quantity - total;
-                    discount = new Discount(-discountN, SpecialOfferType.TwoForAmount,
+                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
+                    productDiscount = new ProductDiscount(-discountN, SpecialOfferType.TwoForAmount,
                         shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
                 case SpecialOfferType.PercentageDiscount:
-                    discount = new Discount(
+                {
+                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
+                    productDiscount = new ProductDiscount(
                         -shoppingCartItem.Quantity * unitPrice * shoppingCartItemEligibleOffer.Argument / 100.0,
                         SpecialOfferType.PercentageDiscount, shoppingCartItemEligibleOffer.Argument);
                     break;
+                }
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
                     var discountTotal = unitPrice * shoppingCartItem.Quantity -
                                         (shoppingCartItemEligibleOffer.Argument * numberOfXs +
                                          quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(-discountTotal, SpecialOfferType.FiveForAmount,
+                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
+                    productDiscount = new ProductDiscount(-discountTotal, SpecialOfferType.FiveForAmount,
                         shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
             }
 
-            if (discount != null)
-                receipt.AddDiscount(discount);
+            if (productDiscount != null)
+                receipt.AddDiscount(productDiscount);
         }
     }
 }

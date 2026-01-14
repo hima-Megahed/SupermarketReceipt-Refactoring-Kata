@@ -7,7 +7,7 @@ public class Teller
 {
     private readonly List<Offer> _offers = [];
 
-    public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument) =>
+    public void AddProductDiscount(SpecialOfferType offerType, Product product, double argument) =>
         _offers.Add(new Offer(product, offerType, argument));
 
     public Receipt Checkout(ShoppingCart shoppingCart)

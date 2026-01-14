@@ -22,7 +22,7 @@ namespace SupermarketReceipt.XUnit.Test
 
             // ASSERT
             Assert.Equal(4.975, receipt.GetTotalPrice());
-            Assert.Equal(new List<Discount>(), receipt.GetDiscounts());
+            Assert.Equal(new List<ProductDiscount>(), receipt.GetDiscounts());
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(apples, receiptItem.Product);
@@ -44,7 +44,7 @@ namespace SupermarketReceipt.XUnit.Test
 
 
             var teller = new Teller();
-            teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothBrush, 0);
+            teller.AddProductDiscount(SpecialOfferType.ThreeForTwo, toothBrush, 0);
             // ACT
             var receipt = teller.Checkout(cart);
 
@@ -70,7 +70,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(riceCatalogItem, 3);
 
             var teller = new Teller();
-            teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
+            teller.AddProductDiscount(SpecialOfferType.PercentageDiscount, rice, 10.0);
 
             // ACT
             var receipt = teller.Checkout(cart);
@@ -96,7 +96,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(applesCatalogItem, 2.5);
 
             var teller = new Teller();
-            teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
+            teller.AddProductDiscount(SpecialOfferType.PercentageDiscount, apples, 20.0);
 
             // ACT
             var receipt = teller.Checkout(cart);
@@ -122,7 +122,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(toothPasteCatalogItem, 11);
 
             var teller = new Teller();
-            teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
+            teller.AddProductDiscount(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
 
             // ACT
             var receipt = teller.Checkout(cart);
@@ -149,7 +149,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(cherryTomatoCatalogItem, 2);
 
             var teller = new Teller();
-            teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
+            teller.AddProductDiscount(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
 
             // ACT
             var receipt = teller.Checkout(cart);

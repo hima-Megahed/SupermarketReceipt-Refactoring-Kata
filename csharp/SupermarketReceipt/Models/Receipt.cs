@@ -10,7 +10,7 @@ public record ReceiptItem(Product Product, double Quantity, double Price)
 
 public class Receipt
 {
-    private readonly List<Discount> _appliedDiscounts = [];
+    private readonly List<ProductDiscount> _appliedDiscounts = [];
     private readonly List<ReceiptItem> _receiptItems = [];
 
     public double GetTotalPrice() =>
@@ -21,7 +21,7 @@ public class Receipt
 
     public IReadOnlyList<ReceiptItem> GetItems() => _receiptItems.AsReadOnly();
 
-    public void AddDiscount(Discount discount) => _appliedDiscounts.Add(discount);
+    public void AddDiscount(ProductDiscount productDiscount) => _appliedDiscounts.Add(productDiscount);
 
-    public IReadOnlyList<Discount> GetDiscounts() => _appliedDiscounts.AsReadOnly();
+    public IReadOnlyList<ProductDiscount> GetDiscounts() => _appliedDiscounts.AsReadOnly();
 }
