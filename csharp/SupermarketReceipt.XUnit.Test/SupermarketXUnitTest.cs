@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SupermarketReceipt.Models;
 using Xunit;
 using Assert = Xunit.Assert;
 

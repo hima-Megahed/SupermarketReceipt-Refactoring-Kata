@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
+using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt.NUnit.Test
 {

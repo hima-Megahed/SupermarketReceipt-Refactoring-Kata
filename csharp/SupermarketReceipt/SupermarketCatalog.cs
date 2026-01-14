@@ -1,3 +1,5 @@
+using SupermarketReceipt.Models;
+
 namespace SupermarketReceipt;
 
 public interface ISupermarketCatalog

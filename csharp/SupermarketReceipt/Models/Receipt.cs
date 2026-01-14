@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SupermarketReceipt;
+namespace SupermarketReceipt.Models;
 
 public record ReceiptItem(Product Product, double Quantity, double Price, double TotalPrice);
 
