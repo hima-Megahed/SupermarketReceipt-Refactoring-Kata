@@ -1,21 +1,16 @@
 using System.Collections.Generic;
+using System.Linq;
 using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
 
 public class FakeCatalog : ISupermarketCatalog
 {
-    private readonly IDictionary<string, double> _prices = new Dictionary<string, double>();
-    private readonly IDictionary<string, Product> _products = new Dictionary<string, Product>();
+    private readonly List<CatalogItem> _catalogItems = [];
 
-    public void AddProduct(Product product, double price)
-    {
-        _products.Add(product.Name, product);
-        _prices.Add(product.Name, price);
-    }
+    public void AddProduct(Product product, double price) =>
+        _catalogItems.Add(new CatalogItem(product, price));
 
-    public double GetUnitPrice(Product p)
-    {
-        return _prices[p.Name];
-    }
+    public double GetUnitPrice(Product product) =>
+        _catalogItems.FirstOrDefault(catalogItem => catalogItem.Product == product)?.UnitPrice ?? 0;
 }
