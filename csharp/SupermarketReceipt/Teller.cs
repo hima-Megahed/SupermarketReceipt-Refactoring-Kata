@@ -17,11 +17,11 @@ public class Teller(ISupermarketCatalog catalog)
         foreach (var (product, quantity) in productsQuantities)
         {
             receipt.AddProduct(product, quantity,
-                catalog.GetUnitPrice(product), 
+                catalog.GetUnitPrice(product),
                 quantity * catalog.GetUnitPrice(product));
         }
 
-        shoppingCart.HandleOffers(receipt, _offers, catalog);
+        shoppingCart.HandleOffersV2(receipt, _offers, catalog);
 
         return receipt;
     }
