@@ -4,7 +4,7 @@ using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
 
-public class FakeCatalog : ISupermarketCatalog
+public class SupermarketCatalog : ISupermarketCatalog
 {
     private readonly List<CatalogItem> _catalogItems = [];
 

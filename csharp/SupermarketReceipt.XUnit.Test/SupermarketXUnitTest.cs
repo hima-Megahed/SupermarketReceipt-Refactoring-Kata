@@ -9,7 +9,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void ItemInCartShouldEqualTotalPrice()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
             catalog.AddProduct(apples, 1.99);
 
@@ -36,7 +36,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void ThreeItemsOfferInCartShouldEqualToTwoPrice()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var toothbrush = new Product("toothbrush", ProductUnit.Each);
             catalog.AddProduct(toothbrush, 0.99);
 
@@ -62,7 +62,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TenPercentDiscount()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var rice = new Product("rice", ProductUnit.Each);
             catalog.AddProduct(rice, 2.49);
 
@@ -88,7 +88,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TwentyPercentDiscount()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
             catalog.AddProduct(apples, 1.99);
 
@@ -114,7 +114,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void FiveItemsOfferInCartShouldEqualtoAmount()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var toothPaste = new Product("toothpaste", ProductUnit.Each);
             catalog.AddProduct(toothPaste, 1.79);
 
@@ -140,7 +140,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TwoItemsOfferInCartShouldEqualtoAmount()
         {
             // ARRANGE
-            ISupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new SupermarketCatalog();
             var cherryTomato = new Product("cherryTomato", ProductUnit.Each);
             catalog.AddProduct(cherryTomato, 0.69);
 
