@@ -16,10 +16,7 @@ public class Receipt
     public void AddProduct(Product product, double quantity, double price, double totalPrice) => 
         _items.Add(new ReceiptItem(product, quantity, price, totalPrice));
 
-    public List<ReceiptItem> GetItems()
-    {
-        return new List<ReceiptItem>(_items);
-    }
+    public IReadOnlyList<ReceiptItem> GetItems() => _items.AsReadOnly();
 
     public void AddDiscount(Discount discount)
     {
