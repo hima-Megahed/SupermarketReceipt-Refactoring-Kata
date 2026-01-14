@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SupermarketReceipt.Models;
@@ -34,52 +35,19 @@ public class ShoppingCart
 
             var quantityAsInt = (int)shoppingCartItem.Quantity;
 
-            var unitPrice = shoppingCartItem.CatalogItem.UnitPrice;
-            ProductDiscount productDiscount = null;
-            var numberOfItemsIncludedInOffer = shoppingCartItemEligibleOffer.OfferType switch
-            {
-                SpecialOfferType.ThreeForTwo => 3,
-                SpecialOfferType.TwoForAmount => 2,
-                SpecialOfferType.FiveForAmount => 5,
-                _ => 1
-            };
-
-            var numberOfXs = quantityAsInt / numberOfItemsIncludedInOffer;
             switch (shoppingCartItemEligibleOffer.OfferType)
             {
                 case SpecialOfferType.ThreeForTwo when quantityAsInt > 2:
-                {
-                    var discountAmount = shoppingCartItem.Quantity * unitPrice -
-                                         (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    break;
-                }
                 case SpecialOfferType.TwoForAmount when quantityAsInt >= 2:
-                {
-                    var total =
-                        shoppingCartItemEligibleOffer.Argument * (quantityAsInt / numberOfItemsIncludedInOffer) +
-                        quantityAsInt % 2 * unitPrice;
-                    var discountN = unitPrice * shoppingCartItem.Quantity - total;
-                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    break;
-                }
                 case SpecialOfferType.PercentageDiscount:
-                {
-                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    break;
-                }
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
-                    var discountTotal = unitPrice * shoppingCartItem.Quantity -
-                                        (shoppingCartItemEligibleOffer.Argument * numberOfXs +
-                                         quantityAsInt % 5 * unitPrice);
-                    productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    break;
+                    receipt.AddDiscount(new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer));
+                    return;
                 }
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
-
-            if (productDiscount != null)
-                receipt.AddDiscount(productDiscount);
         }
     }
 }
