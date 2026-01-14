@@ -17,8 +17,7 @@ public class Teller(ISupermarketCatalog catalog)
         foreach (var (product, quantity) in productsQuantities)
         {
             receipt.AddProduct(product, quantity,
-                catalog.GetUnitPrice(product),
-                quantity * catalog.GetUnitPrice(product));
+                catalog.GetUnitPrice(product));
         }
 
         shoppingCart.HandleOffersV2(receipt, _offers, catalog);

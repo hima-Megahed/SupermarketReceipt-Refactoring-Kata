@@ -3,7 +3,10 @@ using System.Linq;
 
 namespace SupermarketReceipt.Models;
 
-public record ReceiptItem(Product Product, double Quantity, double Price, double TotalPrice);
+public record ReceiptItem(Product Product, double Quantity, double Price)
+{
+    public double TotalPrice => Quantity * Price;
+}
 
 public class Receipt
 {
@@ -13,8 +16,8 @@ public class Receipt
     public double GetTotalPrice() =>
         _receiptItems.Sum(item => item.TotalPrice) + _discounts.Sum(discount => discount.DiscountAmount);
 
-    public void AddProduct(Product product, double quantity, double price, double totalPrice) =>
-        _receiptItems.Add(new ReceiptItem(product, quantity, price, totalPrice));
+    public void AddProduct(Product product, double quantity, double price) =>
+        _receiptItems.Add(new ReceiptItem(product, quantity, price));
 
     public IReadOnlyList<ReceiptItem> GetItems() => _receiptItems.AsReadOnly();
 
