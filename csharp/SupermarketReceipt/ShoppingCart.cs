@@ -9,21 +9,14 @@ public class ShoppingCart
     private readonly Dictionary<Product, double> _productQuantities = new();
     private static readonly CultureInfo Culture = CultureInfo.CreateSpecificCulture("en-GB");
 
-
     public IReadOnlyList<ProductQuantity> GetItems() => _items.AsReadOnly();
 
     public void AddItemQuantity(Product product, double quantity)
     {
         _items.Add(new ProductQuantity(product, quantity));
-        if (_productQuantities.ContainsKey(product))
-        {
-            var newAmount = _productQuantities[product] + quantity;
-            _productQuantities[product] = newAmount;
-        }
-        else
-        {
-            _productQuantities.Add(product, quantity);
-        }
+        if (_productQuantities.TryAdd(product, quantity)) return;
+        var newAmount = _productQuantities[product] + quantity;
+        _productQuantities[product] = newAmount;
     }
 
     public void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, SupermarketCatalog catalog)
