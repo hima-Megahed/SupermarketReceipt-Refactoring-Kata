@@ -37,14 +37,16 @@ namespace SupermarketReceipt.XUnit.Test
         {
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
-            var toothbrush = new Product("toothbrush", ProductUnit.Each);
-            catalog.AddProduct(toothbrush, 0.99);
+            var toothBrush = new Product("toothbrush", ProductUnit.Each);
+            var toothBrushCatalogItem = catalog.AddProduct(toothBrush, 0.99);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(toothbrush, 6);
+            cart.AddProduct(toothBrush, 6);
+            cart.AddProductV2(toothBrushCatalogItem, 6);
+
 
             var teller = new Teller(catalog);
-            teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 0);
+            teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothBrush, 0);
             // ACT
             var receipt = teller.ChecksOutArticlesFrom(cart);
 
@@ -53,7 +55,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.NotEmpty(receipt.GetDiscounts());
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
-            Assert.Equal(toothbrush, receiptItem.Product);
+            Assert.Equal(toothBrush, receiptItem.Product);
             Assert.Equal(0.99, receiptItem.Price);
             Assert.Equal("3 for 2", receipt.GetDiscounts().First().Description);
         }

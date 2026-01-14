@@ -8,8 +8,13 @@ public class SupermarketCatalog : ISupermarketCatalog
 {
     private readonly List<CatalogItem> _catalogItems = [];
 
-    public void AddProduct(Product product, double price) =>
-        _catalogItems.Add(new(product, price));
+    public CatalogItem AddProduct(Product product, double price)
+    {
+        var catalogItem = new CatalogItem(product, price);
+        _catalogItems.Add(catalogItem);
+        return catalogItem;
+    }
+
 
     public double GetUnitPrice(Product product) =>
         _catalogItems.FirstOrDefault(catalogItem => catalogItem.Product == product)?.UnitPrice ?? 0;
