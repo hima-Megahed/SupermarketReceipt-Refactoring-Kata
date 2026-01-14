@@ -94,10 +94,11 @@ namespace SupermarketReceipt.XUnit.Test
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
-            catalog.AddProduct(apples, 1.99);
+            var applesCatalogItem = catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
             cart.AddProduct(apples, 2.5);
+            cart.AddProductV2(applesCatalogItem, 2.5);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
@@ -120,10 +121,11 @@ namespace SupermarketReceipt.XUnit.Test
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
             var toothPaste = new Product("toothpaste", ProductUnit.Each);
-            catalog.AddProduct(toothPaste, 1.79);
+            var toothPasteCatalogItem = catalog.AddProduct(toothPaste, 1.79);
 
             var cart = new ShoppingCart();
             cart.AddProduct(toothPaste, 11);
+            cart.AddProductV2(toothPasteCatalogItem, 11);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
@@ -146,11 +148,13 @@ namespace SupermarketReceipt.XUnit.Test
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
             var cherryTomato = new Product("cherryTomato", ProductUnit.Each);
-            catalog.AddProduct(cherryTomato, 0.69);
+            var cherryTomatoCatalogItem = catalog.AddProduct(cherryTomato, 0.69);
 
             var cart = new ShoppingCart();
             cart.AddProduct(cherryTomato, 5);
             cart.AddProduct(cherryTomato, 2);
+            cart.AddProductV2(cherryTomatoCatalogItem, 2);
+            cart.AddProductV2(cherryTomatoCatalogItem, 2);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
