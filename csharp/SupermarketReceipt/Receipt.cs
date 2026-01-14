@@ -7,8 +7,8 @@ public record ReceiptItem(Product Product, double Quantity, double Price, double
 
 public class Receipt
 {
-    private readonly List<Discount> _discounts = new();
-    private readonly List<ReceiptItem> _items = new();
+    private readonly List<Discount> _discounts = [];
+    private readonly List<ReceiptItem> _items = [];
 
     public double GetTotalPrice() =>
         _items.Sum(item => item.TotalPrice) + _discounts.Sum(discount => discount.DiscountAmount);
@@ -18,14 +18,8 @@ public class Receipt
 
     public IReadOnlyList<ReceiptItem> GetItems() => _items.AsReadOnly();
 
-    public void AddDiscount(Discount discount)
-    {
-        _discounts.Add(discount);
-    }
+    public void AddDiscount(Discount discount) => _discounts.Add(discount);
 
-    public List<Discount> GetDiscounts()
-    {
-        return _discounts;
-    }
+    public IReadOnlyList<Discount> GetDiscounts() => _discounts.AsReadOnly();
 }
 
