@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
@@ -83,7 +82,4 @@ public class ShoppingCart
                 receipt.AddDiscount(discount);
         }
     }
-
-    private string PrintPrice(double price) =>
-        price.ToString("N2", CultureInfo.CreateSpecificCulture("en-GB"));
 }
