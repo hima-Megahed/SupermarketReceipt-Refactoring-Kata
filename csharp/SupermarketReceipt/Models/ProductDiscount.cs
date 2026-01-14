@@ -59,7 +59,7 @@ public class ProductDiscount
         var total =
             _offer.Argument * (quantityAsInt / numberOfItemsIncludedInOffer) +
             quantityAsInt % 2 * _shoppingCartItem.CatalogItem.UnitPrice;
-        return _shoppingCartItem.CatalogItem.UnitPrice * _shoppingCartItem.Quantity - total;
+        return -(_shoppingCartItem.CatalogItem.UnitPrice * _shoppingCartItem.Quantity - total);
     }
 
     private double GetThreeForTwoDiscount()
@@ -74,11 +74,11 @@ public class ProductDiscount
         var quantityAsInt = (int)_shoppingCartItem.Quantity;
         var numberOfXs = quantityAsInt / numberOfItemsIncludedInOffer;
 
-        return _shoppingCartItem.Quantity * _shoppingCartItem.CatalogItem.UnitPrice -
-               (numberOfXs * 2 * _shoppingCartItem.CatalogItem.UnitPrice +
-                quantityAsInt % 3 * _shoppingCartItem.CatalogItem.UnitPrice);
+        return -(_shoppingCartItem.Quantity * _shoppingCartItem.CatalogItem.UnitPrice -
+                 (numberOfXs * 2 * _shoppingCartItem.CatalogItem.UnitPrice +
+                  quantityAsInt % 3 * _shoppingCartItem.CatalogItem.UnitPrice));
     }
 
     private double GetPercentageDiscount() =>
-        _shoppingCartItem.Quantity * _shoppingCartItem.CatalogItem.UnitPrice * _offer.Argument / 100.0;
+        -(_shoppingCartItem.Quantity * _shoppingCartItem.CatalogItem.UnitPrice * _offer.Argument / 100.0);
 }

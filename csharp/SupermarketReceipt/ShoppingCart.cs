@@ -52,8 +52,6 @@ public class ShoppingCart
                     var discountAmount = shoppingCartItem.Quantity * unitPrice -
                                          (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
                     productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    productDiscount = new ProductDiscount(-discountAmount, SpecialOfferType.ThreeForTwo,
-                        shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
                 case SpecialOfferType.TwoForAmount when quantityAsInt >= 2:
@@ -63,16 +61,11 @@ public class ShoppingCart
                         quantityAsInt % 2 * unitPrice;
                     var discountN = unitPrice * shoppingCartItem.Quantity - total;
                     productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    productDiscount = new ProductDiscount(-discountN, SpecialOfferType.TwoForAmount,
-                        shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
                 case SpecialOfferType.PercentageDiscount:
                 {
                     productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    productDiscount = new ProductDiscount(
-                        -shoppingCartItem.Quantity * unitPrice * shoppingCartItemEligibleOffer.Argument / 100.0,
-                        SpecialOfferType.PercentageDiscount, shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
@@ -81,8 +74,6 @@ public class ShoppingCart
                                         (shoppingCartItemEligibleOffer.Argument * numberOfXs +
                                          quantityAsInt % 5 * unitPrice);
                     productDiscount = new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer);
-                    productDiscount = new ProductDiscount(-discountTotal, SpecialOfferType.FiveForAmount,
-                        shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
             }

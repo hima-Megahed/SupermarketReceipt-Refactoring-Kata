@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,7 +15,9 @@ public class Receipt
     private readonly List<ReceiptItem> _receiptItems = [];
 
     public double GetTotalPrice() =>
-        _receiptItems.Sum(item => item.TotalPrice) + _appliedDiscounts.Sum(discount => discount.DiscountAmount);
+        Math.Round(
+            _receiptItems.Sum(item => item.TotalPrice) + _appliedDiscounts.Sum(discount => discount.DiscountAmountV2),
+            3);
 
     public void AddProduct(Product product, double quantity, double price) =>
         _receiptItems.Add(new ReceiptItem(product, quantity, price));
