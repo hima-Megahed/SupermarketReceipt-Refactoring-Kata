@@ -14,7 +14,7 @@ public class Teller
 
     public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument)
     {
-        _offers[product] = new Offer(offerType, product, argument);
+        _offers[product] = new Offer(offerType, argument);
     }
 
     public Receipt ChecksOutArticlesFrom(ShoppingCart theCart)
