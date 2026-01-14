@@ -8,4 +8,4 @@ public enum SpecialOfferType
     FiveForAmount
 }
 
-public record Offer(SpecialOfferType OfferType, double Argument);
+public record Offer(Product Product, SpecialOfferType OfferType, double Argument);

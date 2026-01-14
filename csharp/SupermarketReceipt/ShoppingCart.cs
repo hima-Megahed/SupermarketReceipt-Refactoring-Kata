@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
@@ -24,17 +25,21 @@ public class ShoppingCart
         _shoppingCartItems.Add(new ShoppingCartItem(catalogItem, quantity));
     }
 
-    public void ApplyDiscounts(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
+    public void ApplyDiscounts(Receipt receipt, IList<Offer> offers, ISupermarketCatalog catalog)
     {
         foreach (var shoppingCartItem in _shoppingCartItems)
         {
             var quantity = shoppingCartItem.Quantity;
             var quantityAsInt = (int)quantity;
-            if (!offers.TryGetValue(shoppingCartItem.CatalogItem.Product, out var offer)) continue;
+
+            var shoppingCartItemEligibleOffer =
+                offers.FirstOrDefault(offer => offer.Product == shoppingCartItem.CatalogItem.Product);
+            if (shoppingCartItemEligibleOffer == null) continue;
+
             var unitPrice = catalog.GetUnitPrice(shoppingCartItem.CatalogItem.Product);
             Discount discount = null;
             var x = 1;
-            switch (offer.OfferType)
+            switch (shoppingCartItemEligibleOffer.OfferType)
             {
                 case SpecialOfferType.ThreeForTwo:
                     x = 3;
@@ -44,9 +49,11 @@ public class ShoppingCart
                     x = 2;
                     if (quantityAsInt >= 2)
                     {
-                        var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
+                        var total = shoppingCartItemEligibleOffer.Argument * (quantityAsInt / x) +
+                                    quantityAsInt % 2 * unitPrice;
                         var discountN = unitPrice * quantity - total;
-                        discount = new Discount(-discountN, SpecialOfferType.TwoForAmount, offer.Argument);
+                        discount = new Discount(-discountN, SpecialOfferType.TwoForAmount,
+                            shoppingCartItemEligibleOffer.Argument);
                     }
 
                     break;
@@ -61,24 +68,27 @@ public class ShoppingCart
             }
 
             var numberOfXs = quantityAsInt / x;
-            switch (offer.OfferType)
+            switch (shoppingCartItemEligibleOffer.OfferType)
             {
                 case SpecialOfferType.ThreeForTwo when quantityAsInt > 2:
                 {
                     var discountAmount = quantity * unitPrice -
                                          (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    discount = new Discount(-discountAmount, SpecialOfferType.ThreeForTwo, offer.Argument);
+                    discount = new Discount(-discountAmount, SpecialOfferType.ThreeForTwo,
+                        shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
                 case SpecialOfferType.PercentageDiscount:
-                    discount = new Discount(-quantity * unitPrice * offer.Argument / 100.0,
-                        SpecialOfferType.PercentageDiscount, offer.Argument);
+                    discount = new Discount(-quantity * unitPrice * shoppingCartItemEligibleOffer.Argument / 100.0,
+                        SpecialOfferType.PercentageDiscount, shoppingCartItemEligibleOffer.Argument);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
                     var discountTotal = unitPrice * quantity -
-                                        (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(-discountTotal, SpecialOfferType.FiveForAmount, offer.Argument);
+                                        (shoppingCartItemEligibleOffer.Argument * numberOfXs +
+                                         quantityAsInt % 5 * unitPrice);
+                    discount = new Discount(-discountTotal, SpecialOfferType.FiveForAmount,
+                        shoppingCartItemEligibleOffer.Argument);
                     break;
                 }
             }

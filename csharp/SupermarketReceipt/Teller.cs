@@ -5,10 +5,10 @@ namespace SupermarketReceipt;
 
 public class Teller(ISupermarketCatalog catalog)
 {
-    private readonly Dictionary<Product, Offer> _offers = new();
+    private readonly List<Offer> _offers = [];
 
     public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument) =>
-        _offers[product] = new Offer(offerType, argument);
+        _offers.Add(new Offer(product, offerType, argument));
 
     public Receipt Checkout(ShoppingCart shoppingCart)
     {
@@ -21,7 +21,7 @@ public class Teller(ISupermarketCatalog catalog)
                 shoppingCartItem.CatalogItem.UnitPrice);
         }
 
-        shoppingCart.ApplyDiscounts(receipt, _offers, catalog);
+        shoppingCart.ApplyDiscounts(receipt, _offers.AsReadOnly(), catalog);
 
         return receipt;
     }
