@@ -7,7 +7,6 @@ namespace SupermarketReceipt;
 
 public class ShoppingCart
 {
-    private readonly Dictionary<Product, double> _productQuantities = new();
     private readonly List<ShoppingCartItem> _shoppingCartItems = [];
 
     public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _shoppingCartItems
@@ -25,14 +24,6 @@ public class ShoppingCart
         }
 
         _shoppingCartItems.Add(new ShoppingCartItem(catalogItem, quantity));
-    }
-
-
-    public void AddProduct(Product product, double quantity)
-    {
-        if (_productQuantities.TryAdd(product, quantity)) return;
-        var newAmount = _productQuantities[product] + quantity;
-        _productQuantities[product] = newAmount;
     }
 
     public void HandleOffersV2(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)

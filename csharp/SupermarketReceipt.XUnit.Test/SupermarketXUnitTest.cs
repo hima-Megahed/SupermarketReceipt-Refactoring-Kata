@@ -14,7 +14,6 @@ namespace SupermarketReceipt.XUnit.Test
             var applesCatalogItem = catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(apples, 2.5);
             cart.AddProductV2(applesCatalogItem, 2.5);
 
             var teller = new Teller(catalog);
@@ -42,7 +41,6 @@ namespace SupermarketReceipt.XUnit.Test
             var toothBrushCatalogItem = catalog.AddProduct(toothBrush, 0.99);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(toothBrush, 6);
             cart.AddProductV2(toothBrushCatalogItem, 6);
 
 
@@ -70,7 +68,6 @@ namespace SupermarketReceipt.XUnit.Test
             var riceCatalogItem = catalog.AddProduct(rice, 2.49);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(rice, 3);
             cart.AddProductV2(riceCatalogItem, 3);
 
             var teller = new Teller(catalog);
@@ -97,7 +94,6 @@ namespace SupermarketReceipt.XUnit.Test
             var applesCatalogItem = catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(apples, 2.5);
             cart.AddProductV2(applesCatalogItem, 2.5);
 
             var teller = new Teller(catalog);
@@ -124,7 +120,6 @@ namespace SupermarketReceipt.XUnit.Test
             var toothPasteCatalogItem = catalog.AddProduct(toothPaste, 1.79);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(toothPaste, 11);
             cart.AddProductV2(toothPasteCatalogItem, 11);
 
             var teller = new Teller(catalog);
@@ -151,8 +146,6 @@ namespace SupermarketReceipt.XUnit.Test
             var cherryTomatoCatalogItem = catalog.AddProduct(cherryTomato, 0.69);
 
             var cart = new ShoppingCart();
-            cart.AddProduct(cherryTomato, 5);
-            cart.AddProduct(cherryTomato, 2);
             cart.AddProductV2(cherryTomatoCatalogItem, 5);
             cart.AddProductV2(cherryTomatoCatalogItem, 2);
 
