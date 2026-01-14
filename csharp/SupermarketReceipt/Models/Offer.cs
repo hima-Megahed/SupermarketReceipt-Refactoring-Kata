@@ -3,7 +3,7 @@ namespace SupermarketReceipt.Models;
 public enum SpecialOfferType
 {
     ThreeForTwo,
-    TenPercentDiscount,
+    PercentageDiscount,
     TwoForAmount,
     FiveForAmount
 }

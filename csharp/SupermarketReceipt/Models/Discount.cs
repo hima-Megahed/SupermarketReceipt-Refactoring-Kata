@@ -32,7 +32,7 @@ public class Discount
         {
             case SpecialOfferType.ThreeForTwo:
                 return string.Empty;
-            case SpecialOfferType.TenPercentDiscount:
+            case SpecialOfferType.PercentageDiscount:
                 return $"{DiscountValue}% off";
             case SpecialOfferType.TwoForAmount:
                 return string.Empty;

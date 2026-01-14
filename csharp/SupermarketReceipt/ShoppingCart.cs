@@ -50,7 +50,7 @@ public class ShoppingCart
                 case SpecialOfferType.FiveForAmount:
                     x = 5;
                     break;
-                case SpecialOfferType.TenPercentDiscount:
+                case SpecialOfferType.PercentageDiscount:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -65,8 +65,8 @@ public class ShoppingCart
                     discount = new Discount(product, "3 for 2", -discountAmount);
                     break;
                 }
-                case SpecialOfferType.TenPercentDiscount:
-                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0, SpecialOfferType.TenPercentDiscount, offer.Argument);
+                case SpecialOfferType.PercentageDiscount:
+                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0, SpecialOfferType.PercentageDiscount, offer.Argument);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {

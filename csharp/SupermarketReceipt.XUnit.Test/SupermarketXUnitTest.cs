@@ -72,7 +72,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddItemQuantity(rice, 3);
             
             var teller = new Teller(catalog);
-            teller.AddSpecialOffer(SpecialOfferType.TenPercentDiscount, rice, 10.0);
+            teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
             
             // ACT
             var receipt = teller.ChecksOutArticlesFrom(cart);
@@ -98,7 +98,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddItemQuantity(apples, 2.5);
             
             var teller = new Teller(catalog);
-            teller.AddSpecialOffer(SpecialOfferType.TenPercentDiscount, apples, 20.0);
+            teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
             
             // ACT
             var receipt = teller.ChecksOutArticlesFrom(cart);
