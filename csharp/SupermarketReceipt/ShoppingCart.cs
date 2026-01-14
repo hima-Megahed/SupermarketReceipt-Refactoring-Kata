@@ -66,8 +66,5 @@ public class ShoppingCart
         }
     }
         
-    private string PrintPrice(double price)
-    {
-        return price.ToString("N2", CultureInfo.CreateSpecificCulture("en-GB"));
-    }
+    private string PrintPrice(double price) => price.ToString("N2", CultureInfo.CreateSpecificCulture("en-GB"));
 }
