@@ -22,12 +22,12 @@ public class ShoppingCart
 
     public void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
     {
-        foreach (var p in _productQuantities.Keys)
+        foreach (var product in _productQuantities.Keys)
         {
-            var quantity = _productQuantities[p];
+            var quantity = _productQuantities[product];
             var quantityAsInt = (int) quantity;
-            if (!offers.TryGetValue(p, out var offer)) continue;
-            var unitPrice = catalog.GetUnitPrice(p);
+            if (!offers.TryGetValue(product, out var offer)) continue;
+            var unitPrice = catalog.GetUnitPrice(product);
             Discount discount = null;
             var x = 1;
             switch (offer.OfferType)
@@ -42,7 +42,7 @@ public class ShoppingCart
                     {
                         var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
                         var discountN = unitPrice * quantity - total;
-                        discount = new Discount(p, "2 for " + PrintPrice(offer.Argument), -discountN);
+                        discount = new Discount(product, "2 for " + PrintPrice(offer.Argument), -discountN);
                     }
 
                     break;
@@ -62,16 +62,16 @@ public class ShoppingCart
                 case SpecialOfferType.ThreeForTwo when quantityAsInt > 2:
                 {
                     var discountAmount = quantity * unitPrice - (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    discount = new Discount(p, "3 for 2", -discountAmount);
+                    discount = new Discount(product, "3 for 2", -discountAmount);
                     break;
                 }
                 case SpecialOfferType.TenPercentDiscount:
-                    discount = new Discount(p, offer.Argument + "% off", -quantity * unitPrice * offer.Argument / 100.0);
+                    discount = new Discount(product, offer.Argument + "% off", -quantity * unitPrice * offer.Argument / 100.0);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
                     var discountTotal = unitPrice * quantity - (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(p, x + " for " + PrintPrice(offer.Argument), -discountTotal);
+                    discount = new Discount(product, x + " for " + PrintPrice(offer.Argument), -discountTotal);
                     break;
                 }
             }
