@@ -32,7 +32,10 @@ public class ShoppingCart
                 offers.FirstOrDefault(offer => offer.Product == shoppingCartItem.CatalogItem.Product);
             if (shoppingCartItemEligibleOffer == null) continue;
 
-            receipt.AddDiscount(new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer));
+            receipt.AddDiscount(new ProductDiscount(shoppingCartItem.CatalogItem.UnitPrice,
+                shoppingCartItem.Quantity,
+                shoppingCartItemEligibleOffer.OfferType,
+                shoppingCartItemEligibleOffer.Argument));
         }
     }
 }
