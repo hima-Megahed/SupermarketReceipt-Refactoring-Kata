@@ -1,6 +1,6 @@
 namespace SupermarketReceipt.Models;
 
-public class Discount(Product product, double discountAmount, SpecialOfferType offerType, double discountValue)
+public class Discount(double discountAmount, SpecialOfferType offerType, double discountValue)
 {
     public readonly double DiscountAmount = discountAmount;
     public string Description => GetDiscountDescription();

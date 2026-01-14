@@ -42,7 +42,7 @@ public class ShoppingCart
                     {
                         var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
                         var discountN = unitPrice * quantity - total;
-                        discount = new Discount(product, -discountN, SpecialOfferType.TwoForAmount, offer.Argument);
+                        discount = new Discount(-discountN, SpecialOfferType.TwoForAmount, offer.Argument);
                     }
 
                     break;
@@ -63,18 +63,18 @@ public class ShoppingCart
                 {
                     var discountAmount = quantity * unitPrice -
                                          (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    discount = new Discount(product, -discountAmount, SpecialOfferType.ThreeForTwo, offer.Argument);
+                    discount = new Discount(-discountAmount, SpecialOfferType.ThreeForTwo, offer.Argument);
                     break;
                 }
                 case SpecialOfferType.PercentageDiscount:
-                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0,
+                    discount = new Discount(-quantity * unitPrice * offer.Argument / 100.0,
                         SpecialOfferType.PercentageDiscount, offer.Argument);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
                     var discountTotal = unitPrice * quantity -
                                         (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(product, -discountTotal, SpecialOfferType.FiveForAmount, offer.Argument);
+                    discount = new Discount(-discountTotal, SpecialOfferType.FiveForAmount, offer.Argument);
                     break;
                 }
             }
