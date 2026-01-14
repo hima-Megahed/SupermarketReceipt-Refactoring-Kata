@@ -41,6 +41,9 @@ public class ProductDiscount
 
     private double GetItemsForAmount()
     {
+        if (_offerType == SpecialOfferType.TwoForAmount && _shoppingCartItem.Quantity < 2) return 0;
+        if (_offerType == SpecialOfferType.FiveForAmount && _shoppingCartItem.Quantity < 5) return 0;
+
         var numberOfItemsIncludedInOffer = _offerType switch
         {
             SpecialOfferType.ThreeForTwo => 3,
@@ -57,6 +60,7 @@ public class ProductDiscount
 
     private double GetThreeForTwoDiscount()
     {
+        if (_shoppingCartItem.Quantity <= 2) return 0;
         var numberOfItemsIncludedInOffer = _offerType switch
         {
             SpecialOfferType.ThreeForTwo => 3,

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using SupermarketReceipt.Models;
@@ -33,19 +32,7 @@ public class ShoppingCart
                 offers.FirstOrDefault(offer => offer.Product == shoppingCartItem.CatalogItem.Product);
             if (shoppingCartItemEligibleOffer == null) continue;
 
-            switch (shoppingCartItemEligibleOffer.OfferType)
-            {
-                case SpecialOfferType.ThreeForTwo when (int)shoppingCartItem.Quantity > 2:
-                case SpecialOfferType.TwoForAmount when (int)shoppingCartItem.Quantity >= 2:
-                case SpecialOfferType.PercentageDiscount:
-                case SpecialOfferType.FiveForAmount when (int)shoppingCartItem.Quantity >= 5:
-                {
-                    receipt.AddDiscount(new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer));
-                    return;
-                }
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            receipt.AddDiscount(new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer));
         }
     }
 }
