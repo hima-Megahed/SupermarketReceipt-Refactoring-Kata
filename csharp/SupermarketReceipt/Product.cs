@@ -8,16 +8,10 @@ public enum ProductUnit
     Each
 }
 
-public class Product
+public class Product(string name, ProductUnit unit)
 {
-    public Product(string name, ProductUnit unit)
-    {
-        Name = name;
-        Unit = unit;
-    }
-
-    public string Name { get; }
-    public ProductUnit Unit { get; }
+    public string Name { get; } = name;
+    public ProductUnit Unit { get; } = unit;
 }
 
 public record ProductQuantity(Product Product, double Quantity);
