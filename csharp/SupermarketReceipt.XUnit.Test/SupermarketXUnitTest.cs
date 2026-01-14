@@ -10,7 +10,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void ItemInCartShouldEqualTotalPrice()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
             catalog.AddProduct(apples, 1.99);
             
@@ -37,7 +37,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void ThreeItemsOfferInCartShouldEqualToTwoPrice()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var toothbrush = new Product("toothbrush", ProductUnit.Each);
             catalog.AddProduct(toothbrush, 0.99);
             
@@ -63,7 +63,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TenPercentDiscount()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var rice = new Product("rice", ProductUnit.Each);
             catalog.AddProduct(rice, 2.49);
             
@@ -89,7 +89,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TwentyPercentDiscount()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
             catalog.AddProduct(apples, 1.99);
             
@@ -115,7 +115,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void FiveItemsOfferInCartShouldEqualtoAmount()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var toothPaste = new Product("toothpaste", ProductUnit.Each);
             catalog.AddProduct(toothPaste, 1.79);
             
@@ -141,7 +141,7 @@ namespace SupermarketReceipt.XUnit.Test
         public void TwoItemsOfferInCartShouldEqualtoAmount()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var cherryTomato = new Product("cherryTomato", ProductUnit.Each);
             catalog.AddProduct(cherryTomato, 0.69);
             

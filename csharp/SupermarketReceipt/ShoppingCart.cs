@@ -18,7 +18,7 @@ public class ShoppingCart
         _productQuantities[product] = newAmount;
     }
 
-    public void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, SupermarketCatalog catalog)
+    public void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
     {
         foreach (var p in _productQuantities.Keys)
         {
