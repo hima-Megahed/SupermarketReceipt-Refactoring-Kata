@@ -3,7 +3,7 @@ using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
 
-public class Teller(ISupermarketCatalog catalog)
+public class Teller
 {
     private readonly List<Offer> _offers = [];
 
@@ -21,7 +21,7 @@ public class Teller(ISupermarketCatalog catalog)
                 shoppingCartItem.CatalogItem.UnitPrice);
         }
 
-        shoppingCart.ApplyDiscounts(receipt, _offers.AsReadOnly(), catalog);
+        shoppingCart.ApplyDiscounts(receipt, _offers.AsReadOnly());
 
         return receipt;
     }

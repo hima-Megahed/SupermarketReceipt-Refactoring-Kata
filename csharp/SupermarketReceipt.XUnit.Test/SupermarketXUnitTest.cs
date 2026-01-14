@@ -16,7 +16,7 @@ namespace SupermarketReceipt.XUnit.Test
             var cart = new ShoppingCart();
             cart.AddProduct(applesCatalogItem, 2.5);
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
 
             // ACT
             var receipt = teller.Checkout(cart);
@@ -44,7 +44,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(toothBrushCatalogItem, 6);
 
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
             teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothBrush, 0);
             // ACT
             var receipt = teller.Checkout(cart);
@@ -70,7 +70,7 @@ namespace SupermarketReceipt.XUnit.Test
             var cart = new ShoppingCart();
             cart.AddProduct(riceCatalogItem, 3);
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
 
             // ACT
@@ -96,7 +96,7 @@ namespace SupermarketReceipt.XUnit.Test
             var cart = new ShoppingCart();
             cart.AddProduct(applesCatalogItem, 2.5);
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
 
             // ACT
@@ -122,7 +122,7 @@ namespace SupermarketReceipt.XUnit.Test
             var cart = new ShoppingCart();
             cart.AddProduct(toothPasteCatalogItem, 11);
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
             teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
 
             // ACT
@@ -149,7 +149,7 @@ namespace SupermarketReceipt.XUnit.Test
             cart.AddProduct(cherryTomatoCatalogItem, 5);
             cart.AddProduct(cherryTomatoCatalogItem, 2);
 
-            var teller = new Teller(catalog);
+            var teller = new Teller();
             teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
 
             // ACT

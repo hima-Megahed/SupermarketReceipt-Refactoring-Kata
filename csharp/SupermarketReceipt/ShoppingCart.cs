@@ -25,7 +25,7 @@ public class ShoppingCart
         _shoppingCartItems.Add(new ShoppingCartItem(catalogItem, quantity));
     }
 
-    public void ApplyDiscounts(Receipt receipt, IList<Offer> offers, ISupermarketCatalog catalog)
+    public void ApplyDiscounts(Receipt receipt, IList<Offer> offers)
     {
         foreach (var shoppingCartItem in _shoppingCartItems)
         {
@@ -36,7 +36,7 @@ public class ShoppingCart
                 offers.FirstOrDefault(offer => offer.Product == shoppingCartItem.CatalogItem.Product);
             if (shoppingCartItemEligibleOffer == null) continue;
 
-            var unitPrice = catalog.GetUnitPrice(shoppingCartItem.CatalogItem.Product);
+            var unitPrice = shoppingCartItem.CatalogItem.UnitPrice;
             Discount discount = null;
             var x = 1;
             switch (shoppingCartItemEligibleOffer.OfferType)
