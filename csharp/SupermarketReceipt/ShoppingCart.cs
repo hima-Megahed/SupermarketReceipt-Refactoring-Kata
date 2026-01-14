@@ -39,7 +39,7 @@ public class ShoppingCart
     {
         foreach (var shoppingCartItem in _shoppingCartItems)
         {
-            var quantity = _productQuantities[shoppingCartItem.CatalogItem.Product];
+            var quantity = shoppingCartItem.Quantity;
             var quantityAsInt = (int)quantity;
             if (!offers.TryGetValue(shoppingCartItem.CatalogItem.Product, out var offer)) continue;
             var unitPrice = catalog.GetUnitPrice(shoppingCartItem.CatalogItem.Product);

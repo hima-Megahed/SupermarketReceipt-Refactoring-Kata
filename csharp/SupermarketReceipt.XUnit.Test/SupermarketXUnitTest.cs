@@ -153,7 +153,7 @@ namespace SupermarketReceipt.XUnit.Test
             var cart = new ShoppingCart();
             cart.AddProduct(cherryTomato, 5);
             cart.AddProduct(cherryTomato, 2);
-            cart.AddProductV2(cherryTomatoCatalogItem, 2);
+            cart.AddProductV2(cherryTomatoCatalogItem, 5);
             cart.AddProductV2(cherryTomatoCatalogItem, 2);
 
             var teller = new Teller(catalog);
