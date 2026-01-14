@@ -1,3 +1,3 @@
 ﻿namespace SupermarketReceipt.Models;
 
-public record ShoppingCartItem(CatalogItem CatalogItem, decimal Quantity);
+public record ShoppingCartItem(CatalogItem CatalogItem, double Quantity);
