@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using SupermarketReceipt.Models;
@@ -29,22 +30,32 @@ public class ShoppingCart
             var unitPrice = catalog.GetUnitPrice(p);
             Discount discount = null;
             var x = 1;
-            if (offer.OfferType == SpecialOfferType.ThreeForTwo)
+            switch (offer.OfferType)
             {
-                x = 3;
-            }
-            else if (offer.OfferType == SpecialOfferType.TwoForAmount)
-            {
-                x = 2;
-                if (quantityAsInt >= 2)
+                case SpecialOfferType.ThreeForTwo:
+                    x = 3;
+                    break;
+                case SpecialOfferType.TwoForAmount:
                 {
-                    var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
-                    var discountN = unitPrice * quantity - total;
-                    discount = new Discount(p, "2 for " + PrintPrice(offer.Argument), -discountN);
+                    x = 2;
+                    if (quantityAsInt >= 2)
+                    {
+                        var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
+                        var discountN = unitPrice * quantity - total;
+                        discount = new Discount(p, "2 for " + PrintPrice(offer.Argument), -discountN);
+                    }
+
+                    break;
                 }
+                case SpecialOfferType.FiveForAmount:
+                    x = 5;
+                    break;
+                case SpecialOfferType.TenPercentDiscount:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
 
-            if (offer.OfferType == SpecialOfferType.FiveForAmount) x = 5;
             var numberOfXs = quantityAsInt / x;
             if (offer.OfferType == SpecialOfferType.ThreeForTwo && quantityAsInt > 2)
             {
