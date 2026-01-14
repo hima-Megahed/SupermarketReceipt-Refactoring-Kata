@@ -67,10 +67,11 @@ namespace SupermarketReceipt.XUnit.Test
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
             var rice = new Product("rice", ProductUnit.Each);
-            catalog.AddProduct(rice, 2.49);
+            var riceCatalogItem = catalog.AddProduct(rice, 2.49);
 
             var cart = new ShoppingCart();
             cart.AddProduct(rice, 3);
+            cart.AddProductV2(riceCatalogItem, 3);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
