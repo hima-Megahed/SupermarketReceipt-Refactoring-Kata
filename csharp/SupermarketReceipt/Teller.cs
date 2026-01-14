@@ -20,7 +20,7 @@ public class Teller(ISupermarketCatalog catalog)
                 catalog.GetUnitPrice(product));
         }
 
-        shoppingCart.HandleOffersV2(receipt, _offers, catalog);
+        shoppingCart.HandleOffers(receipt, _offers, catalog);
 
         return receipt;
     }

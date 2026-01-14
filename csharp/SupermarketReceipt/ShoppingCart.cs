@@ -12,7 +12,7 @@ public class ShoppingCart
     public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _shoppingCartItems
         .Select(cartItem => new ProductQuantity(cartItem.CatalogItem.Product, cartItem.Quantity)).ToList();
 
-    public void AddProductV2(CatalogItem catalogItem, double quantity)
+    public void AddProduct(CatalogItem catalogItem, double quantity)
     {
         var shoppingCartItemIndex = _shoppingCartItems.FindIndex(i => i.CatalogItem == catalogItem);
         if (shoppingCartItemIndex >= 0)
@@ -26,7 +26,7 @@ public class ShoppingCart
         _shoppingCartItems.Add(new ShoppingCartItem(catalogItem, quantity));
     }
 
-    public void HandleOffersV2(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
+    public void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
     {
         foreach (var shoppingCartItem in _shoppingCartItems)
         {
