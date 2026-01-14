@@ -12,14 +12,12 @@ public class Teller(ISupermarketCatalog catalog)
     public Receipt ChecksOutArticlesFrom(ShoppingCart shoppingCart)
     {
         var receipt = new Receipt();
-        var productQuantities = shoppingCart.GetProductsQuantities();
-        foreach (var pq in productQuantities)
+        var productsQuantities = shoppingCart.GetProductsQuantities();
+        foreach (var (product, quantity) in productsQuantities)
         {
-            var p = pq.Product;
-            var quantity = pq.Quantity;
-            var unitPrice = catalog.GetUnitPrice(p);
-            var price = quantity * unitPrice;
-            receipt.AddProduct(p, quantity, unitPrice, price);
+            receipt.AddProduct(product, quantity,
+                catalog.GetUnitPrice(product), 
+                quantity * catalog.GetUnitPrice(product));
         }
 
         shoppingCart.HandleOffers(receipt, _offers, catalog);
