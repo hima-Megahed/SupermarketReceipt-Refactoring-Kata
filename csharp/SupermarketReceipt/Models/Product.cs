@@ -7,6 +7,3 @@ public enum ProductUnit
 }
 
 public record Product(string Name, ProductUnit Unit);
-
-public record ProductQuantity(Product Product, double Quantity);
-
