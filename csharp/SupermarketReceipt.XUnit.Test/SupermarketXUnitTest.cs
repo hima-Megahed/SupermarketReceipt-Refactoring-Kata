@@ -11,10 +11,11 @@ namespace SupermarketReceipt.XUnit.Test
             // ARRANGE
             ISupermarketCatalog catalog = new SupermarketCatalog();
             var apples = new Product("apples", ProductUnit.Kilo);
-            catalog.AddProduct(apples, 1.99);
+            var applesCatalogItem = catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
             cart.AddProduct(apples, 2.5);
+            cart.AddProductV2(applesCatalogItem, 2.5);
 
             var teller = new Teller(catalog);
 
