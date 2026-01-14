@@ -6,10 +6,10 @@ namespace SupermarketReceipt;
 
 public class FakeCatalog : ISupermarketCatalog
 {
-    private readonly List<CatalogItem> _catalogItems = [];
+    private readonly List<ShoppingCartItem> _catalogItems = [];
 
     public void AddProduct(Product product, double price) =>
-        _catalogItems.Add(new CatalogItem(product, price));
+        _catalogItems.Add(new ShoppingCartItem(product, price));
 
     public double GetUnitPrice(Product product) =>
         _catalogItems.FirstOrDefault(catalogItem => catalogItem.Product == product)?.UnitPrice ?? 0;
