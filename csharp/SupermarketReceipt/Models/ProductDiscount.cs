@@ -6,7 +6,6 @@ public class ProductDiscount
     private readonly Offer _offer;
     private readonly SpecialOfferType _offerType;
     private readonly ShoppingCartItem _shoppingCartItem;
-    public readonly double DiscountAmount;
 
 
     public ProductDiscount(ShoppingCartItem shoppingCartItem, Offer offer)

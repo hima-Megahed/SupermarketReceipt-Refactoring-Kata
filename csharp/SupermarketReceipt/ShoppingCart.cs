@@ -33,14 +33,12 @@ public class ShoppingCart
                 offers.FirstOrDefault(offer => offer.Product == shoppingCartItem.CatalogItem.Product);
             if (shoppingCartItemEligibleOffer == null) continue;
 
-            var quantityAsInt = (int)shoppingCartItem.Quantity;
-
             switch (shoppingCartItemEligibleOffer.OfferType)
             {
-                case SpecialOfferType.ThreeForTwo when quantityAsInt > 2:
-                case SpecialOfferType.TwoForAmount when quantityAsInt >= 2:
+                case SpecialOfferType.ThreeForTwo when (int)shoppingCartItem.Quantity > 2:
+                case SpecialOfferType.TwoForAmount when (int)shoppingCartItem.Quantity >= 2:
                 case SpecialOfferType.PercentageDiscount:
-                case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
+                case SpecialOfferType.FiveForAmount when (int)shoppingCartItem.Quantity >= 5:
                 {
                     receipt.AddDiscount(new ProductDiscount(shoppingCartItem, shoppingCartItemEligibleOffer));
                     return;
