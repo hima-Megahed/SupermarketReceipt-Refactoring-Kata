@@ -165,7 +165,7 @@ namespace SupermarketReceipt.XUnit.Test
             // ASSERT
             Assert.Equal(3.660, Math.Round(receipt.GetTotalPrice(), 3));
             Assert.NotEmpty(receipt.GetDiscounts());
-            Assert.True(receipt.GetItems().Count == 2);
+            Assert.True(receipt.GetItems().Count == 1);
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(cherryTomato, receiptItem.Product);
             Assert.Equal("2 for 0.99", receipt.GetDiscounts().First().Description);

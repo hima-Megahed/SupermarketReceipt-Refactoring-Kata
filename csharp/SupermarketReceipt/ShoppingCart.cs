@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt;
@@ -7,10 +8,10 @@ namespace SupermarketReceipt;
 public class ShoppingCart
 {
     private readonly Dictionary<Product, double> _productQuantities = new();
-    private readonly List<ProductQuantity> _productsQuantities = [];
     private readonly List<ShoppingCartItem> _shoppingCartItems = [];
 
-    public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _productsQuantities.AsReadOnly();
+    public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _shoppingCartItems
+        .Select(cartItem => new ProductQuantity(cartItem.CatalogItem.Product, cartItem.Quantity)).ToList();
 
     public void AddProductV2(CatalogItem catalogItem, double quantity)
     {
@@ -29,7 +30,6 @@ public class ShoppingCart
 
     public void AddProduct(Product product, double quantity)
     {
-        _productsQuantities.Add(new ProductQuantity(product, quantity));
         if (_productQuantities.TryAdd(product, quantity)) return;
         var newAmount = _productQuantities[product] + quantity;
         _productQuantities[product] = newAmount;
