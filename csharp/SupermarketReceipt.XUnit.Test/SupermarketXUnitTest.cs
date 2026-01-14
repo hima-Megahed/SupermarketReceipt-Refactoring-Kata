@@ -57,7 +57,7 @@ namespace SupermarketReceipt.XUnit.Test
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(toothbrush, receiptItem.Product);
             Assert.Equal(0.99, receiptItem.Price);
-            Assert.Equal("3 for 2", receipt.GetDiscounts().First().Description);
+            Assert.Equal("3 for 2", receipt.GetDiscounts().First().Descriptionv1);
         }
         
         [Fact]

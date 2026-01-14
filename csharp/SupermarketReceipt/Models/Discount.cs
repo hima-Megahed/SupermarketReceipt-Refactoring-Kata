@@ -30,10 +30,10 @@ public class Discount
     {
         switch (OfferType)
         {
-            case SpecialOfferType.ThreeForTwo:
-                return string.Empty;
             case SpecialOfferType.PercentageDiscount:
                 return $"{DiscountValue}% off";
+            case SpecialOfferType.ThreeForTwo:
+                return "3 for 2";
             case SpecialOfferType.TwoForAmount:
                 return string.Empty;
             case SpecialOfferType.FiveForAmount:
