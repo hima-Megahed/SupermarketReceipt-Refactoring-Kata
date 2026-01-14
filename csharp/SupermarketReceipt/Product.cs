@@ -36,9 +36,5 @@ public class Product
     }
 }
 
-public class ProductQuantity(Product product, double weight)
-{
-    public Product Product { get; } = product;
-    public double Quantity { get; } = weight;
-}
+public record ProductQuantity(Product Product, double Quantity);
 
