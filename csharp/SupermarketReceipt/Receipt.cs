@@ -1,24 +1,20 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SupermarketReceipt;
 
+public record ReceiptItem(Product Product, double Quantity, double Price, double TotalPrice);
+
 public class Receipt
 {
-    private readonly List<Discount> _discounts = new List<Discount>();
-    private readonly List<ReceiptItem> _items = new List<ReceiptItem>();
+    private readonly List<Discount> _discounts = new();
+    private readonly List<ReceiptItem> _items = new();
 
-    public double GetTotalPrice()
-    {
-        var total = 0.0;
-        foreach (var item in _items) total += item.TotalPrice;
-        foreach (var discount in _discounts) total += discount.DiscountAmount;
-        return total;
-    }
-
-    public void AddProduct(Product p, double quantity, double price, double totalPrice)
-    {
-        _items.Add(new ReceiptItem(p, quantity, price, totalPrice));
-    }
+    public double GetTotalPrice() =>
+        _items.Sum(item => item.TotalPrice) + _discounts.Sum(discount => discount.DiscountAmount);
+    
+    public void AddProduct(Product product, double quantity, double price, double totalPrice) => 
+        _items.Add(new ReceiptItem(product, quantity, price, totalPrice));
 
     public List<ReceiptItem> GetItems()
     {
@@ -36,10 +32,3 @@ public class Receipt
     }
 }
 
-public class ReceiptItem(Product p, double quantity, double price, double totalPrice)
-{
-    public Product Product { get; } = p;
-    public double Price { get; } = price;
-    public double TotalPrice { get; } = totalPrice;
-    public double Quantity { get; } = quantity;
-}
