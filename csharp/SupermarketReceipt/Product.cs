@@ -2,6 +2,12 @@ using System.Collections.Generic;
 
 namespace SupermarketReceipt;
 
+public enum ProductUnit
+{
+    Kilo,
+    Each
+}
+
 public class Product
 {
     public Product(string name, ProductUnit unit)
@@ -30,20 +36,9 @@ public class Product
     }
 }
 
-public class ProductQuantity
+public class ProductQuantity(Product product, double weight)
 {
-    public ProductQuantity(Product product, double weight)
-    {
-        Product = product;
-        Quantity = weight;
-    }
-
-    public Product Product { get; }
-    public double Quantity { get; }
+    public Product Product { get; } = product;
+    public double Quantity { get; } = weight;
 }
 
-public enum ProductUnit
-{
-    Kilo,
-    Each
-}
