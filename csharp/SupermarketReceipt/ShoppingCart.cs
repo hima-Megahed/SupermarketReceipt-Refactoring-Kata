@@ -5,14 +5,14 @@ namespace SupermarketReceipt;
 
 public class ShoppingCart
 {
-    private readonly List<ProductQuantity> _items = [];
+    private readonly List<ProductQuantity> _productsQuantities = [];
     private readonly Dictionary<Product, double> _productQuantities = new();
 
-    public IReadOnlyList<ProductQuantity> GetItems() => _items.AsReadOnly();
+    public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _productsQuantities.AsReadOnly();
 
     public void AddItemQuantity(Product product, double quantity)
     {
-        _items.Add(new ProductQuantity(product, quantity));
+        _productsQuantities.Add(new ProductQuantity(product, quantity));
         if (_productQuantities.TryAdd(product, quantity)) return;
         var newAmount = _productQuantities[product] + quantity;
         _productQuantities[product] = newAmount;

@@ -12,7 +12,7 @@ public class Teller(ISupermarketCatalog catalog)
     public Receipt ChecksOutArticlesFrom(ShoppingCart shoppingCart)
     {
         var receipt = new Receipt();
-        var productQuantities = shoppingCart.GetItems();
+        var productQuantities = shoppingCart.GetProductsQuantities();
         foreach (var pq in productQuantities)
         {
             var p = pq.Product;
