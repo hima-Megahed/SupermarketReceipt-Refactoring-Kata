@@ -8,17 +8,8 @@ public enum SpecialOfferType
     FiveForAmount
 }
 
-public class Offer
+public class Offer(SpecialOfferType offerType, Product product, double argument)
 {
-    private Product _product;
-
-    public Offer(SpecialOfferType offerType, Product product, double argument)
-    {
-        OfferType = offerType;
-        Argument = argument;
-        _product = product;
-    }
-
-    public SpecialOfferType OfferType { get; }
-    public double Argument { get; }
+    public SpecialOfferType OfferType { get; } = offerType;
+    public double Argument { get; } = argument;
 }
