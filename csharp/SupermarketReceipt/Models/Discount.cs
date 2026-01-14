@@ -2,18 +2,10 @@ namespace SupermarketReceipt.Models;
 
 public class Discount
 {
-    public string Description;
     public double DiscountAmount;
     public double DiscountValue;
     public SpecialOfferType OfferType;
     public Product Product;
-
-    public Discount(Product product, string description, double discountAmount)
-    {
-        Product = product;
-        DiscountAmount = discountAmount;
-        Description = description;
-    }
 
     public Discount(Product product, double discountAmount, SpecialOfferType offerType, double discountValue)
     {
@@ -23,7 +15,7 @@ public class Discount
         OfferType = offerType;
     }
 
-    public string Descriptionv1 => GetDiscountDescription();
+    public string Description => GetDiscountDescription();
 
     private string GetDiscountDescription() =>
         OfferType switch

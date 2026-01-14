@@ -55,7 +55,7 @@ namespace SupermarketReceipt.XUnit.Test
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(toothbrush, receiptItem.Product);
             Assert.Equal(0.99, receiptItem.Price);
-            Assert.Equal("3 for 2", receipt.GetDiscounts().First().Descriptionv1);
+            Assert.Equal("3 for 2", receipt.GetDiscounts().First().Description);
         }
 
         [Fact]
@@ -81,7 +81,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(rice, receiptItem.Product);
-            Assert.Equal("10% off", receipt.GetDiscounts().First().Descriptionv1);
+            Assert.Equal("10% off", receipt.GetDiscounts().First().Description);
         }
 
         [Fact]
@@ -107,7 +107,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(apples, receiptItem.Product);
-            Assert.Equal("20% off", receipt.GetDiscounts().First().Descriptionv1);
+            Assert.Equal("20% off", receipt.GetDiscounts().First().Description);
         }
 
         [Fact]
@@ -133,7 +133,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(toothPaste, receiptItem.Product);
-            Assert.Equal("5 for 7.49", receipt.GetDiscounts().First().Descriptionv1);
+            Assert.Equal("5 for 7.49", receipt.GetDiscounts().First().Description);
         }
 
         [Fact]
@@ -160,7 +160,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.True(receipt.GetItems().Count == 2);
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(cherryTomato, receiptItem.Product);
-            Assert.Equal("2 for 0.99", receipt.GetDiscounts().First().Descriptionv1);
+            Assert.Equal("2 for 0.99", receipt.GetDiscounts().First().Description);
         }
     }
 }
