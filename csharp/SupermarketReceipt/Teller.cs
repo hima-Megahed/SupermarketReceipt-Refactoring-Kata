@@ -9,10 +9,10 @@ public class Teller(ISupermarketCatalog catalog)
     public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument) =>
         _offers[product] = new Offer(offerType, argument);
 
-    public Receipt ChecksOutArticlesFrom(ShoppingCart theCart)
+    public Receipt ChecksOutArticlesFrom(ShoppingCart shoppingCart)
     {
         var receipt = new Receipt();
-        var productQuantities = theCart.GetItems();
+        var productQuantities = shoppingCart.GetItems();
         foreach (var pq in productQuantities)
         {
             var p = pq.Product;
@@ -22,7 +22,7 @@ public class Teller(ISupermarketCatalog catalog)
             receipt.AddProduct(p, quantity, unitPrice, price);
         }
 
-        theCart.HandleOffers(receipt, _offers, catalog);
+        shoppingCart.HandleOffers(receipt, _offers, catalog);
 
         return receipt;
     }
