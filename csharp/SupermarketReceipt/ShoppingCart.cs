@@ -7,8 +7,8 @@ namespace SupermarketReceipt;
 
 public class ShoppingCart
 {
-    private readonly List<ProductQuantity> _productsQuantities = [];
     private readonly Dictionary<Product, double> _productQuantities = new();
+    private readonly List<ProductQuantity> _productsQuantities = [];
 
     public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _productsQuantities.AsReadOnly();
 
@@ -25,7 +25,7 @@ public class ShoppingCart
         foreach (var product in _productQuantities.Keys)
         {
             var quantity = _productQuantities[product];
-            var quantityAsInt = (int) quantity;
+            var quantityAsInt = (int)quantity;
             if (!offers.TryGetValue(product, out var offer)) continue;
             var unitPrice = catalog.GetUnitPrice(product);
             Discount discount = null;
@@ -42,7 +42,7 @@ public class ShoppingCart
                     {
                         var total = offer.Argument * (quantityAsInt / x) + quantityAsInt % 2 * unitPrice;
                         var discountN = unitPrice * quantity - total;
-                        discount = new Discount(product, "2 for " + PrintPrice(offer.Argument), -discountN);
+                        discount = new Discount(product, -discountN, SpecialOfferType.TwoForAmount, offer.Argument);
                     }
 
                     break;
@@ -61,17 +61,20 @@ public class ShoppingCart
             {
                 case SpecialOfferType.ThreeForTwo when quantityAsInt > 2:
                 {
-                    var discountAmount = quantity * unitPrice - (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
-                    discount = new Discount(product, "3 for 2", -discountAmount);
+                    var discountAmount = quantity * unitPrice -
+                                         (numberOfXs * 2 * unitPrice + quantityAsInt % 3 * unitPrice);
+                    discount = new Discount(product, -discountAmount, SpecialOfferType.ThreeForTwo, offer.Argument);
                     break;
                 }
                 case SpecialOfferType.PercentageDiscount:
-                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0, SpecialOfferType.PercentageDiscount, offer.Argument);
+                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0,
+                        SpecialOfferType.PercentageDiscount, offer.Argument);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {
-                    var discountTotal = unitPrice * quantity - (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(product, x + " for " + PrintPrice(offer.Argument), -discountTotal);
+                    var discountTotal = unitPrice * quantity -
+                                        (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
+                    discount = new Discount(product, -discountTotal, SpecialOfferType.FiveForAmount, offer.Argument);
                     break;
                 }
             }
@@ -80,7 +83,7 @@ public class ShoppingCart
                 receipt.AddDiscount(discount);
         }
     }
-        
+
     private string PrintPrice(double price) =>
         price.ToString("N2", CultureInfo.CreateSpecificCulture("en-GB"));
 }

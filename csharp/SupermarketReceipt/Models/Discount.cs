@@ -1,15 +1,12 @@
-using System;
-
 namespace SupermarketReceipt.Models;
 
 public class Discount
 {
-    public Product Product;
-    public double DiscountAmount;
-    public SpecialOfferType OfferType;
     public string Description;
-    public string Descriptionv1 => GetDiscountDescription();
+    public double DiscountAmount;
     public double DiscountValue;
+    public SpecialOfferType OfferType;
+    public Product Product;
 
     public Discount(Product product, string description, double discountAmount)
     {
@@ -17,29 +14,24 @@ public class Discount
         DiscountAmount = discountAmount;
         Description = description;
     }
-    
-    public Discount(Product product, double discountAmount, SpecialOfferType offerType,  double discountValue)
+
+    public Discount(Product product, double discountAmount, SpecialOfferType offerType, double discountValue)
     {
         DiscountValue = discountValue;
         Product = product;
         DiscountAmount = discountAmount;
         OfferType = offerType;
     }
-    
-    private string GetDiscountDescription()
-    {
-        switch (OfferType)
+
+    public string Descriptionv1 => GetDiscountDescription();
+
+    private string GetDiscountDescription() =>
+        OfferType switch
         {
-            case SpecialOfferType.PercentageDiscount:
-                return $"{DiscountValue}% off";
-            case SpecialOfferType.ThreeForTwo:
-                return "3 for 2";
-            case SpecialOfferType.TwoForAmount:
-                return string.Empty;
-            case SpecialOfferType.FiveForAmount:
-                return string.Empty;
-            default:
-                return string.Empty;
-        }
-    }
+            SpecialOfferType.PercentageDiscount => $"{DiscountValue}% off",
+            SpecialOfferType.ThreeForTwo => "3 for 2",
+            SpecialOfferType.TwoForAmount => $"2 for {DiscountValue:N2}",
+            SpecialOfferType.FiveForAmount => $"5 for {DiscountValue:N2}",
+            _ => string.Empty
+        };
 }
