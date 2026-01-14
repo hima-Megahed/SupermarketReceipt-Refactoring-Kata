@@ -14,7 +14,7 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(apples, 2.5);
+            cart.AddProduct(apples, 2.5);
 
             var teller = new Teller(catalog);
 
@@ -41,7 +41,7 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(toothbrush, 0.99);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(toothbrush, 6);
+            cart.AddProduct(toothbrush, 6);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 0);
@@ -67,7 +67,7 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(rice, 2.49);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(rice, 3);
+            cart.AddProduct(rice, 3);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
@@ -93,7 +93,7 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(apples, 1.99);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(apples, 2.5);
+            cart.AddProduct(apples, 2.5);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
@@ -119,7 +119,7 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(toothPaste, 1.79);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(toothPaste, 11);
+            cart.AddProduct(toothPaste, 11);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
@@ -145,8 +145,8 @@ namespace SupermarketReceipt.XUnit.Test
             catalog.AddProduct(cherryTomato, 0.69);
 
             var cart = new ShoppingCart();
-            cart.AddItemQuantity(cherryTomato, 5);
-            cart.AddItemQuantity(cherryTomato, 2);
+            cart.AddProduct(cherryTomato, 5);
+            cart.AddProduct(cherryTomato, 2);
 
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);

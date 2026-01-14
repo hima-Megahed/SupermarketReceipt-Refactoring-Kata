@@ -11,7 +11,7 @@ public class ShoppingCart
 
     public IReadOnlyList<ProductQuantity> GetProductsQuantities() => _productsQuantities.AsReadOnly();
 
-    public void AddItemQuantity(Product product, double quantity)
+    public void AddProduct(Product product, double quantity)
     {
         _productsQuantities.Add(new ProductQuantity(product, quantity));
         if (_productQuantities.TryAdd(product, quantity)) return;
