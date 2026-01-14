@@ -66,7 +66,7 @@ public class ShoppingCart
                     break;
                 }
                 case SpecialOfferType.TenPercentDiscount:
-                    discount = new Discount(product, offer.Argument + "% off", -quantity * unitPrice * offer.Argument / 100.0);
+                    discount = new Discount(product, -quantity * unitPrice * offer.Argument / 100.0, SpecialOfferType.TenPercentDiscount, offer.Argument);
                     break;
                 case SpecialOfferType.FiveForAmount when quantityAsInt >= 5:
                 {

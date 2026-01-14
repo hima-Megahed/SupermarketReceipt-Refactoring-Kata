@@ -83,7 +83,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(rice, receiptItem.Product);
-            Assert.Equal("10% off", receipt.GetDiscounts().First().Description);
+            Assert.Equal("10% off", receipt.GetDiscounts().First().Descriptionv1);
         }
 
         [Fact]
@@ -109,7 +109,7 @@ namespace SupermarketReceipt.XUnit.Test
             Assert.Single(receipt.GetItems());
             var receiptItem = receipt.GetItems()[0];
             Assert.Equal(apples, receiptItem.Product);
-            Assert.Equal("20% off", receipt.GetDiscounts().First().Description);
+            Assert.Equal("20% off", receipt.GetDiscounts().First().Descriptionv1);
         }
         
         [Fact]

@@ -18,13 +18,12 @@ public class Discount
         Description = description;
     }
     
-    public Discount(Product product, string description, double discountAmount, SpecialOfferType offerType,  double discountValue)
+    public Discount(Product product, double discountAmount, SpecialOfferType offerType,  double discountValue)
     {
         DiscountValue = discountValue;
         Product = product;
         DiscountAmount = discountAmount;
         OfferType = offerType;
-        Description = description;
     }
     
     private string GetDiscountDescription()
