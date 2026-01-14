@@ -8,8 +8,4 @@ public enum SpecialOfferType
     FiveForAmount
 }
 
-public class Offer(SpecialOfferType offerType, double argument)
-{
-    public SpecialOfferType OfferType { get; } = offerType;
-    public double Argument { get; } = argument;
-}
+public record Offer(SpecialOfferType OfferType, double Argument);
