@@ -10,7 +10,7 @@ public class Teller(ISupermarketCatalog catalog)
     public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument) =>
         _offers[product] = new Offer(offerType, argument);
 
-    public Receipt ChecksOutArticlesFrom(ShoppingCart shoppingCart)
+    public Receipt Checkout(ShoppingCart shoppingCart)
     {
         var receipt = new Receipt();
         var productsQuantities = shoppingCart.GetProductsQuantities();

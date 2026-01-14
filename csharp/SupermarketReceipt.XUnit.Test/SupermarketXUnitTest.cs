@@ -19,7 +19,7 @@ namespace SupermarketReceipt.XUnit.Test
             var teller = new Teller(catalog);
 
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(4.975, receipt.GetTotalPrice());
@@ -47,7 +47,7 @@ namespace SupermarketReceipt.XUnit.Test
             var teller = new Teller(catalog);
             teller.AddSpecialOffer(SpecialOfferType.ThreeForTwo, toothBrush, 0);
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(3.96, receipt.GetTotalPrice());
@@ -74,7 +74,7 @@ namespace SupermarketReceipt.XUnit.Test
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, rice, 10.0);
 
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(6.723, Math.Round(receipt.GetTotalPrice(), 3));
@@ -100,7 +100,7 @@ namespace SupermarketReceipt.XUnit.Test
             teller.AddSpecialOffer(SpecialOfferType.PercentageDiscount, apples, 20.0);
 
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(3.980, Math.Round(receipt.GetTotalPrice(), 3));
@@ -126,7 +126,7 @@ namespace SupermarketReceipt.XUnit.Test
             teller.AddSpecialOffer(SpecialOfferType.FiveForAmount, toothPaste, 7.49);
 
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(16.770, Math.Round(receipt.GetTotalPrice(), 3));
@@ -153,7 +153,7 @@ namespace SupermarketReceipt.XUnit.Test
             teller.AddSpecialOffer(SpecialOfferType.TwoForAmount, cherryTomato, 0.99);
 
             // ACT
-            var receipt = teller.ChecksOutArticlesFrom(cart);
+            var receipt = teller.Checkout(cart);
 
             // ASSERT
             Assert.Equal(3.660, Math.Round(receipt.GetTotalPrice(), 3));
