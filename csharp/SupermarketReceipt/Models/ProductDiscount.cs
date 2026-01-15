@@ -34,38 +34,42 @@ public class ProductDiscount(
         if (offerType == SpecialOfferType.TwoForAmount && productQuantity < 2) return 0;
         if (offerType == SpecialOfferType.FiveForAmount && productQuantity < 5) return 0;
 
-        var numberOfItemsIncludedInOffer = offerType switch
-        {
-            SpecialOfferType.ThreeForTwo => 3,
-            SpecialOfferType.TwoForAmount => 2,
-            SpecialOfferType.FiveForAmount => 5,
-            _ => 1
-        };
+        var bundleSize = BundleSize();
         var quantityAsInt = (int)productQuantity;
-        var total =
-            discountValue * (quantityAsInt / numberOfItemsIncludedInOffer) +
-            quantityAsInt % 2 * productUnitPrice;
-        return -(productUnitPrice * productQuantity - total);
+
+        var bundles = quantityAsInt / bundleSize;
+        var remainder = quantityAsInt % bundleSize;
+
+        var normalTotal = productUnitPrice * productQuantity;
+        var offerTotal = discountValue * bundles + productUnitPrice * remainder;
+
+        return -(normalTotal - offerTotal);
     }
 
     private double GetThreeForTwoDiscount()
     {
         if (productQuantity <= 2) return 0;
-        var numberOfItemsIncludedInOffer = offerType switch
-        {
-            SpecialOfferType.ThreeForTwo => 3,
-            SpecialOfferType.TwoForAmount => 2,
-            SpecialOfferType.FiveForAmount => 5,
-            _ => 1
-        };
-        var quantityAsInt = (int)productQuantity;
-        var numberOfXs = quantityAsInt / numberOfItemsIncludedInOffer;
 
-        return -(productQuantity * productUnitPrice -
-                 (numberOfXs * 2 * productUnitPrice +
-                  quantityAsInt % 3 * productUnitPrice));
+        var bundleSize = BundleSize();
+        var quantityAsInt = (int)productQuantity;
+
+        var bundles = quantityAsInt / bundleSize;
+        var remainder = quantityAsInt % bundleSize;
+
+        var normalTotal = productUnitPrice * productQuantity;
+        var offerTotal = productUnitPrice * (bundles * 2 + remainder);
+
+        return -(normalTotal - offerTotal);
     }
 
     private double GetPercentageDiscount() =>
         -(productQuantity * productUnitPrice * discountValue / 100.0);
+
+    private int BundleSize() => offerType switch
+    {
+        SpecialOfferType.ThreeForTwo => 3,
+        SpecialOfferType.TwoForAmount => 2,
+        SpecialOfferType.FiveForAmount => 5,
+        _ => 1
+    };
 }
