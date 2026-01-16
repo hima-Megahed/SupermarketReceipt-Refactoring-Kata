@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
+using SupermarketReceipt.Models;
 
 namespace SupermarketReceipt.NUnit.Test
 {
@@ -11,7 +12,7 @@ namespace SupermarketReceipt.NUnit.Test
         public void TenPercentDiscount()
         {
             // ARRANGE
-            SupermarketCatalog catalog = new FakeCatalog();
+            ISupermarketCatalog catalog = new FakeCatalog();
             var toothbrush = new Product("toothbrush", ProductUnit.Each);
             catalog.AddProduct(toothbrush, 0.99);
             var apples = new Product("apples", ProductUnit.Kilo);

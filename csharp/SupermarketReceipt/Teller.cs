@@ -1,38 +1,28 @@
 using System.Collections.Generic;
+using SupermarketReceipt.Models;
 
-namespace SupermarketReceipt
+namespace SupermarketReceipt;
+
+public class Teller
 {
-    public class Teller
+    private readonly List<Offer> _offers = [];
+
+    public void AddProductDiscount(SpecialOfferType offerType, Product product, double argument) =>
+        _offers.Add(new Offer(product, offerType, argument));
+
+    public Receipt Checkout(ShoppingCart shoppingCart)
     {
-        private readonly SupermarketCatalog _catalog;
-        private readonly Dictionary<Product, Offer> _offers = new Dictionary<Product, Offer>();
-
-        public Teller(SupermarketCatalog catalog)
+        var receipt = new Receipt();
+        var shoppingCartItems = shoppingCart.GetShoppingCartItems();
+        foreach (var shoppingCartItem in shoppingCartItems)
         {
-            _catalog = catalog;
+            receipt.AddProduct(shoppingCartItem.CatalogItem.Product,
+                shoppingCartItem.Quantity,
+                shoppingCartItem.CatalogItem.UnitPrice);
         }
 
-        public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument)
-        {
-            _offers[product] = new Offer(offerType, product, argument);
-        }
+        shoppingCart.ApplyDiscounts(receipt, _offers.AsReadOnly());
 
-        public Receipt ChecksOutArticlesFrom(ShoppingCart theCart)
-        {
-            var receipt = new Receipt();
-            var productQuantities = theCart.GetItems();
-            foreach (var pq in productQuantities)
-            {
-                var p = pq.Product;
-                var quantity = pq.Quantity;
-                var unitPrice = _catalog.GetUnitPrice(p);
-                var price = quantity * unitPrice;
-                receipt.AddProduct(p, quantity, unitPrice, price);
-            }
-
-            theCart.HandleOffers(receipt, _offers, _catalog);
-
-            return receipt;
-        }
+        return receipt;
     }
 }
